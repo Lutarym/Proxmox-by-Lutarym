@@ -5,10 +5,10 @@
     "@lutarym"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/lutarym/ha-proxmox",
+  "documentation": "https://github.com/Lutarym/Proxmox-by-Lutarym",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/lutarym/ha-proxmox/issues",
+  "issue_tracker": "https://github.com/Lutarym/Proxmox-by-Lutarym/issues",
   "loggers": [
     "proxmoxer"
   ],
