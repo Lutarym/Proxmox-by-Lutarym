@@ -21,7 +21,7 @@ Unter 10 Sekunden ist selten sinnvoll.
 ### Über HACS
 
 1. HACS öffnen, oben rechts das Menü, dann *Benutzerdefinierte Repositories*
-2. URL `https://github.com/lutarym/ha-proxmox` eintragen, Kategorie *Integration*
+2. URL `https://github.com/Lutarym/Proxmox-by-Lutarym` eintragen, Kategorie *Integration*
 3. *Proxmox VE by Lutarym* suchen und installieren
 4. Home Assistant neu starten
 
@@ -183,4 +183,4 @@ Home Assistant ab 2024.11, Proxmox VE 7 oder 8, `proxmoxer` 2.3.0 wird automatis
 
 ## Lizenz
 
-MIT
+GNU General Public License v3.0 (GPL-3.0), siehe LICENSE
