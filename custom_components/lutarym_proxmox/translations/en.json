@@ -78,13 +78,15 @@
       "cannot_connect": "Could not reach the Proxmox server. Check host, port and SSL setting.",
       "invalid_auth": "Credentials rejected. Check username, realm and token or password.",
       "missing_token": "Token ID and token secret are both required.",
-      "missing_password": "A password is required."
+      "missing_password": "A password is required.",
+      "missing_permission": "The Proxmox user lacks a permission. The PVEAuditor role on path / is enough for reading."
     },
     "abort": {
       "already_configured": "This Proxmox server is already configured.",
       "cannot_connect": "Could not reach the Proxmox server.",
       "invalid_auth": "Credentials rejected.",
-      "reauth_successful": "Re-authentication succeeded."
+      "reauth_successful": "Re-authentication succeeded.",
+      "missing_permission": "The Proxmox user lacks a permission. The PVEAuditor role on path / is enough for reading."
     }
   },
   "options": {
@@ -132,7 +134,8 @@
       }
     },
     "abort": {
-      "cannot_connect": "Could not reach the Proxmox server."
+      "cannot_connect": "Could not reach the Proxmox server.",
+      "missing_permission": "The Proxmox user lacks a permission. The PVEAuditor role on path / is enough for reading."
     }
   },
   "selector": {

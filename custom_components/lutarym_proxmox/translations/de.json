@@ -78,13 +78,15 @@
       "cannot_connect": "Proxmox-Server nicht erreichbar. Pruefe Host, Port und SSL-Einstellung.",
       "invalid_auth": "Zugangsdaten abgelehnt. Pruefe Benutzername, Realm und Token beziehungsweise Passwort.",
       "missing_token": "Token-ID und Token-Secret werden beide benoetigt.",
-      "missing_password": "Ein Passwort wird benoetigt."
+      "missing_password": "Ein Passwort wird benoetigt.",
+      "missing_permission": "Dem Proxmox-Benutzer fehlt ein Recht. Zum Auslesen reicht die Rolle PVEAuditor auf dem Pfad /."
     },
     "abort": {
       "already_configured": "Dieser Proxmox-Server ist bereits eingerichtet.",
       "cannot_connect": "Proxmox-Server nicht erreichbar.",
       "invalid_auth": "Zugangsdaten abgelehnt.",
-      "reauth_successful": "Neuanmeldung erfolgreich."
+      "reauth_successful": "Neuanmeldung erfolgreich.",
+      "missing_permission": "Dem Proxmox-Benutzer fehlt ein Recht. Zum Auslesen reicht die Rolle PVEAuditor auf dem Pfad /."
     }
   },
   "options": {
@@ -132,7 +134,8 @@
       }
     },
     "abort": {
-      "cannot_connect": "Proxmox-Server nicht erreichbar."
+      "cannot_connect": "Proxmox-Server nicht erreichbar.",
+      "missing_permission": "Dem Proxmox-Benutzer fehlt ein Recht. Zum Auslesen reicht die Rolle PVEAuditor auf dem Pfad /."
     }
   },
   "selector": {

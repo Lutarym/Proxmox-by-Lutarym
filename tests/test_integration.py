@@ -433,11 +433,11 @@ bad403 = px_api.ProxmoxClient(host="h", port=8006, user="u", realm="pam",
                               verify_ssl=True, token_id="t", token_secret="s")
 try:
     bad403.get_version()
-    check("403 wird zu ProxmoxAuthError", False, "keine Exception")
-except px_api.ProxmoxAuthError:
-    check("403 wird zu ProxmoxAuthError", True)
+    check("403 wird zu ProxmoxPermissionError", False, "keine Exception")
+except px_api.ProxmoxPermissionError:
+    check("403 wird zu ProxmoxPermissionError", True)
 except Exception as e:
-    check("403 wird zu ProxmoxAuthError", False, type(e).__name__)
+    check("403 wird zu ProxmoxPermissionError", False, type(e).__name__)
 
 FAIL_MODE = 500
 bad2 = px_api.ProxmoxClient(host="h", port=8006, user="u", realm="pam",

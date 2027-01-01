@@ -8,10 +8,15 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .api import ProxmoxAuthError, ProxmoxClient, ProxmoxConnectionError
+from .api import (
+    ProxmoxAuthError,
+    ProxmoxClient,
+    ProxmoxConnectionError,
+    ProxmoxPermissionError,
+)
 from .const import (
     CONF_AUTO_ADD,
     CONF_INCLUDE_TEMPLATES,
@@ -109,6 +114,8 @@ class ProxmoxCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return await self.hass.async_add_executor_job(self._fetch)
         except ProxmoxAuthError as err:
             raise ConfigEntryAuthFailed(f"Anmeldung abgelehnt: {err}") from err
+        except ProxmoxPermissionError as err:
+            raise UpdateFailed(f"Dem Proxmox-Benutzer fehlt ein Recht: {err}") from err
         except ProxmoxConnectionError as err:
             raise UpdateFailed(f"Proxmox nicht erreichbar: {err}") from err
 
@@ -200,14 +207,14 @@ class ProxmoxCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             await self.hass.async_add_executor_job(
                 self.client.guest_command, node, vm_type, vmid, command
             )
+        except ProxmoxPermissionError as err:
+            raise HomeAssistantError(
+                f"Befehl {command} fuer {vm_type} {vmid} abgelehnt: "
+                f"Dem Proxmox-Benutzer fehlt das Recht VM.PowerMgmt ({err})"
+            ) from err
         except (ProxmoxAuthError, ProxmoxConnectionError) as err:
-            _LOGGER.error(
-                "Befehl %s fuer %s %s auf %s fehlgeschlagen: %s",
-                command,
-                vm_type,
-                vmid,
-                node,
-                err,
-            )
-            raise
+            raise HomeAssistantError(
+                f"Befehl {command} fuer {vm_type} {vmid} auf {node} "
+                f"fehlgeschlagen: {err}"
+            ) from err
         await self.async_request_refresh()

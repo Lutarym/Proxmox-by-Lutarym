@@ -28,7 +28,12 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
-from .api import ProxmoxAuthError, ProxmoxClient, ProxmoxConnectionError
+from .api import (
+    ProxmoxAuthError,
+    ProxmoxClient,
+    ProxmoxConnectionError,
+    ProxmoxPermissionError,
+)
 from .const import (
     AUTH_PASSWORD,
     AUTH_TOKEN,
@@ -359,6 +364,8 @@ class ProxmoxConfigFlow(ConfigFlow, domain=DOMAIN):
                     client, _version = await _test_connection(self.hass, user_input)
                 except ProxmoxAuthError:
                     errors["base"] = "invalid_auth"
+                except ProxmoxPermissionError:
+                    errors["base"] = "missing_permission"
                 except ProxmoxConnectionError as err:
                     _LOGGER.debug("Verbindungstest fehlgeschlagen: %s", err)
                     errors["base"] = "cannot_connect"
@@ -386,6 +393,8 @@ class ProxmoxConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
             except ProxmoxAuthError:
                 return self.async_abort(reason="invalid_auth")
+            except ProxmoxPermissionError:
+                return self.async_abort(reason="missing_permission")
             except ProxmoxConnectionError:
                 return self.async_abort(reason="cannot_connect")
 
@@ -440,6 +449,8 @@ class ProxmoxConfigFlow(ConfigFlow, domain=DOMAIN):
                     await _test_connection(self.hass, user_input)
                 except ProxmoxAuthError:
                     errors["base"] = "invalid_auth"
+                except ProxmoxPermissionError:
+                    errors["base"] = "missing_permission"
                 except ProxmoxConnectionError:
                     errors["base"] = "cannot_connect"
                 else:
@@ -490,6 +501,8 @@ class ProxmoxOptionsFlow(OptionsFlow):
                 self._discovered = await self.hass.async_add_executor_job(
                     client.discover
                 )
+            except ProxmoxPermissionError:
+                return self.async_abort(reason="missing_permission")
             except (ProxmoxAuthError, ProxmoxConnectionError):
                 return self.async_abort(reason="cannot_connect")
 

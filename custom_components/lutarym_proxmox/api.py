@@ -33,6 +33,10 @@ class ProxmoxConnectionError(Exception):
     """Server nicht erreichbar oder Antwort unbrauchbar."""
 
 
+class ProxmoxPermissionError(ProxmoxConnectionError):
+    """Anmeldung gueltig, aber dem Benutzer fehlt ein Recht (HTTP 403)."""
+
+
 class ProxmoxClient:
     """Duenne Huelle um proxmoxer mit definierter Fehlerbehandlung."""
 
@@ -105,9 +109,11 @@ class ProxmoxClient:
             raise ProxmoxAuthError(str(err)) from err
         except ResourceException as err:
             status = getattr(err, "status_code", None)
-            if status in (401, 403):
+            if status == 401:
                 self.reset()
                 raise ProxmoxAuthError(str(err)) from err
+            if status == 403:
+                raise ProxmoxPermissionError(str(err)) from err
             raise ProxmoxConnectionError(str(err)) from err
         except Exception as err:  # noqa: BLE001
             self.reset()
