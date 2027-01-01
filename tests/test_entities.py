@@ -93,7 +93,16 @@ class FakeEntry:
     options = {}
 
 
+class FakeHassConfig:
+    language = "de"
+
+
+class FakeHass:
+    config = FakeHassConfig()
+
+
 class FakeCoordinator:
+    hass = FakeHass()
     entry = FakeEntry()
     last_update_success = True
     node_details = True
