@@ -262,5 +262,22 @@
         "name": "Resume"
       }
     }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Authentication rejected: {error}"
+    },
+    "missing_permission": {
+      "message": "The Proxmox user lacks a permission: {error}"
+    },
+    "cannot_connect": {
+      "message": "Could not reach Proxmox: {error}"
+    },
+    "command_denied": {
+      "message": "Command {command} for {vm_type} {vmid} rejected: the Proxmox user lacks the VM.PowerMgmt permission ({error})"
+    },
+    "command_failed": {
+      "message": "Command {command} for {vm_type} {vmid} on {node} failed: {error}"
+    }
   }
 }

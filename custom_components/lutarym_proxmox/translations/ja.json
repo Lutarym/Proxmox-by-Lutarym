@@ -1,0 +1,283 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Proxmox VEに接続",
+        "description": "Proxmox VEサーバーの接続情報を入力してください。",
+        "data": {
+          "host": "ホストまたはIPアドレス",
+          "port": "ポート",
+          "user": "ユーザー名",
+          "realm": "レルム",
+          "auth_method": "認証方法",
+          "token_id": "トークンID",
+          "token_secret": "トークンシークレット",
+          "password": "パスワード",
+          "verify_ssl": "SSL証明書を検証",
+          "timeout": "タイムアウト"
+        },
+        "data_description": {
+          "user": "レルムなしのユーザー名(例: root)",
+          "realm": "ローカルユーザーはpam、Proxmox VEユーザーはpve",
+          "verify_ssl": "自己署名証明書の場合はオフにします",
+          "timeout": "Proxmoxの応答を待つ秒数です。これを超えると取得失敗とみなされます。遠隔地や負荷の高いホストでは増やしてください。"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Proxmox VEへの再認証",
+        "description": "ログイン情報が拒否されました。もう一度入力してください。",
+        "data": {
+          "host": "ホストまたはIPアドレス",
+          "port": "ポート",
+          "user": "ユーザー名",
+          "realm": "レルム",
+          "auth_method": "認証方法",
+          "token_id": "トークンID",
+          "token_secret": "トークンシークレット",
+          "password": "パスワード",
+          "verify_ssl": "SSL証明書を検証",
+          "timeout": "タイムアウト"
+        }
+      },
+      "resources": {
+        "title": "リソースの選択",
+        "data": {
+          "nodes": "ノード",
+          "qemu": "仮想マシン",
+          "lxc": "LXCコンテナ",
+          "storage": "ストレージ",
+          "auto_add": "新しいリソースを自動的に追加",
+          "include_templates": "テンプレートを含める"
+        },
+        "data_description": {
+          "auto_add": "オンにすると、後からProxmoxで作成したVM、コンテナ、ノード、ストレージが自動的に追加されます。上で選択を外したものは除外されたままです。",
+          "include_templates": "VMとコンテナのテンプレートは実行されず使用率も報告しないため、センサーは空のままです。既定ではオフです。"
+        },
+        "description": "ノード{nodes}、VM{qemu}、コンテナ{lxc}、ストレージ{storage}が見つかりました。選択したリソースのみを取得します。"
+      },
+      "behaviour": {
+        "title": "取得とクリーンアップ",
+        "data": {
+          "scan_interval": "更新間隔",
+          "grace_period": "消えたリソースの保持期間",
+          "enable_controls": "操作ボタンを作成",
+          "node_details": "ノードの詳細を取得",
+          "task_window": "失敗タスクの対象期間"
+        },
+        "data_description": {
+          "scan_interval": "取得の間隔(秒)です。Proxmoxは自らデータを送信しないため、この値がデータの新しさを決めます。10秒未満では主に負荷が増えるだけです。",
+          "grace_period": "VM、コンテナ、ノード、ストレージがProxmoxに存在しない状態を許容する日数です。経過するとデバイスとエンティティが削除されます。これにより移行、復元、メンテナンスの間も履歴が保持されます。0にするとすぐに削除します。",
+          "enable_controls": "VMとコンテナの起動、停止、再起動ボタンです。VM.PowerMgmt権限が必要です。読み取り専用トークンの場合はオフにしてください。",
+          "node_details": "負荷平均、IO待機、スワップ、ルートファイルシステム、カーネルバージョンを追加します。ノードごと、取得ごとにAPI呼び出しが1回増えます。大規模クラスターではオフにしてください。",
+          "task_window": "失敗タスクセンサーがさかのぼる時間数です。"
+        },
+        "description": "Proxmoxの取得頻度と、消えたリソースの扱いを設定します。"
+      }
+    },
+    "error": {
+      "cannot_connect": "Proxmoxサーバーに接続できません。ホスト、ポート、SSL設定を確認してください。",
+      "invalid_auth": "ログイン情報が拒否されました。ユーザー名、レルム、トークンまたはパスワードを確認してください。",
+      "missing_token": "トークンIDとトークンシークレットの両方が必要です。",
+      "missing_password": "パスワードが必要です。",
+      "missing_permission": "Proxmoxユーザーの権限が不足しています。読み取りにはパス / に対するPVEAuditorロールで十分です。"
+    },
+    "abort": {
+      "already_configured": "このProxmoxサーバーはすでに設定されています。",
+      "cannot_connect": "Proxmoxサーバーに接続できません。",
+      "invalid_auth": "ログイン情報が拒否されました。",
+      "reauth_successful": "再認証に成功しました。",
+      "missing_permission": "Proxmoxユーザーの権限が不足しています。読み取りにはパス / に対するPVEAuditorロールで十分です。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Proxmoxのオプション",
+        "menu_options": {
+          "resources": "リソース",
+          "behaviour": "取得とクリーンアップ"
+        }
+      },
+      "resources": {
+        "title": "リソースの選択",
+        "data": {
+          "nodes": "ノード",
+          "qemu": "仮想マシン",
+          "lxc": "LXCコンテナ",
+          "storage": "ストレージ",
+          "auto_add": "新しいリソースを自動的に追加",
+          "include_templates": "テンプレートを含める"
+        },
+        "data_description": {
+          "auto_add": "オンにすると、後からProxmoxで作成したVM、コンテナ、ノード、ストレージが自動的に追加されます。上で選択を外したものは除外されたままです。",
+          "include_templates": "VMとコンテナのテンプレートは実行されず使用率も報告しないため、センサーは空のままです。既定ではオフです。"
+        },
+        "description": "ノード{nodes}、VM{qemu}、コンテナ{lxc}、ストレージ{storage}が見つかりました。選択したリソースのみを取得します。"
+      },
+      "behaviour": {
+        "title": "取得とクリーンアップ",
+        "data": {
+          "scan_interval": "更新間隔",
+          "grace_period": "消えたリソースの保持期間",
+          "enable_controls": "操作ボタンを作成",
+          "node_details": "ノードの詳細を取得",
+          "task_window": "失敗タスクの対象期間"
+        },
+        "data_description": {
+          "scan_interval": "取得の間隔(秒)です。Proxmoxは自らデータを送信しないため、この値がデータの新しさを決めます。10秒未満では主に負荷が増えるだけです。",
+          "grace_period": "VM、コンテナ、ノード、ストレージがProxmoxに存在しない状態を許容する日数です。経過するとデバイスとエンティティが削除されます。これにより移行、復元、メンテナンスの間も履歴が保持されます。0にするとすぐに削除します。",
+          "enable_controls": "VMとコンテナの起動、停止、再起動ボタンです。VM.PowerMgmt権限が必要です。読み取り専用トークンの場合はオフにしてください。",
+          "node_details": "負荷平均、IO待機、スワップ、ルートファイルシステム、カーネルバージョンを追加します。ノードごと、取得ごとにAPI呼び出しが1回増えます。大規模クラスターではオフにしてください。",
+          "task_window": "失敗タスクセンサーがさかのぼる時間数です。"
+        },
+        "description": "Proxmoxの取得頻度と、消えたリソースの扱いを設定します。"
+      }
+    },
+    "abort": {
+      "cannot_connect": "Proxmoxサーバーに接続できません。",
+      "missing_permission": "Proxmoxユーザーの権限が不足しています。読み取りにはパス / に対するPVEAuditorロールで十分です。"
+    }
+  },
+  "selector": {
+    "auth_method": {
+      "options": {
+        "token": "APIトークン",
+        "password": "パスワード"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cpu": {
+        "name": "CPU"
+      },
+      "cpu_cores": {
+        "name": "CPUコア数"
+      },
+      "memory_percent": {
+        "name": "メモリ"
+      },
+      "memory_used": {
+        "name": "メモリ使用量"
+      },
+      "memory_total": {
+        "name": "メモリ合計"
+      },
+      "disk_percent": {
+        "name": "ディスク"
+      },
+      "disk_used": {
+        "name": "ディスク使用量"
+      },
+      "disk_free": {
+        "name": "ディスク空き容量"
+      },
+      "disk_total": {
+        "name": "ディスク合計"
+      },
+      "disk_read": {
+        "name": "ディスク読み取り"
+      },
+      "disk_write": {
+        "name": "ディスク書き込み"
+      },
+      "network_in": {
+        "name": "ネットワーク受信"
+      },
+      "network_out": {
+        "name": "ネットワーク送信"
+      },
+      "last_boot": {
+        "name": "最終起動"
+      },
+      "load_1": {
+        "name": "負荷 1分"
+      },
+      "load_5": {
+        "name": "負荷 5分"
+      },
+      "load_15": {
+        "name": "負荷 15分"
+      },
+      "io_wait": {
+        "name": "IO待機"
+      },
+      "swap_percent": {
+        "name": "スワップ"
+      },
+      "rootfs_percent": {
+        "name": "ルートファイルシステム"
+      },
+      "kernel_version": {
+        "name": "カーネルバージョン"
+      },
+      "pve_version": {
+        "name": "Proxmoxバージョン"
+      },
+      "failed_tasks": {
+        "name": "失敗したタスク 24時間"
+      },
+      "status_text": {
+        "name": "状態",
+        "state": {
+          "running": "実行中",
+          "stopped": "停止",
+          "paused": "一時停止",
+          "suspended": "サスペンド",
+          "unknown": "不明"
+        }
+      }
+    },
+    "binary_sensor": {
+      "node_online": {
+        "name": "オンライン"
+      },
+      "guest_running": {
+        "name": "実行中"
+      },
+      "storage_problem": {
+        "name": "問題"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "起動"
+      },
+      "shutdown": {
+        "name": "シャットダウン"
+      },
+      "stop": {
+        "name": "強制停止"
+      },
+      "reboot": {
+        "name": "再起動"
+      },
+      "reset": {
+        "name": "リセット"
+      },
+      "suspend": {
+        "name": "サスペンド"
+      },
+      "resume": {
+        "name": "再開"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "認証が拒否されました: {error}"
+    },
+    "missing_permission": {
+      "message": "Proxmoxユーザーの権限が不足しています: {error}"
+    },
+    "cannot_connect": {
+      "message": "Proxmoxに接続できません: {error}"
+    },
+    "command_denied": {
+      "message": "{vm_type} {vmid}へのコマンド{command}が拒否されました: ProxmoxユーザーにVM.PowerMgmt権限がありません({error})"
+    },
+    "command_failed": {
+      "message": "{node}の{vm_type} {vmid}へのコマンド{command}に失敗しました: {error}"
+    }
+  }
+}

@@ -113,11 +113,29 @@ class ProxmoxCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         try:
             return await self.hass.async_add_executor_job(self._fetch)
         except ProxmoxAuthError as err:
-            raise ConfigEntryAuthFailed(f"Anmeldung abgelehnt: {err}") from err
+            raise ConfigEntryAuthFailed(
+                translation_domain=DOMAIN,
+                translation_key="auth_failed",
+                translation_placeholders={
+                    "error": str(err),
+                },
+            ) from err
         except ProxmoxPermissionError as err:
-            raise UpdateFailed(f"Dem Proxmox-Benutzer fehlt ein Recht: {err}") from err
+            raise UpdateFailed(
+                translation_domain=DOMAIN,
+                translation_key="missing_permission",
+                translation_placeholders={
+                    "error": str(err),
+                },
+            ) from err
         except ProxmoxConnectionError as err:
-            raise UpdateFailed(f"Proxmox nicht erreichbar: {err}") from err
+            raise UpdateFailed(
+                translation_domain=DOMAIN,
+                translation_key="cannot_connect",
+                translation_placeholders={
+                    "error": str(err),
+                },
+            ) from err
 
     def _fetch(self) -> dict[str, Any]:
         """Blockierender Teil des Datenabrufs."""
@@ -209,12 +227,25 @@ class ProxmoxCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
         except ProxmoxPermissionError as err:
             raise HomeAssistantError(
-                f"Befehl {command} fuer {vm_type} {vmid} abgelehnt: "
-                f"Dem Proxmox-Benutzer fehlt das Recht VM.PowerMgmt ({err})"
+                translation_domain=DOMAIN,
+                translation_key="command_denied",
+                translation_placeholders={
+                    "command": command,
+                    "vm_type": vm_type,
+                    "vmid": str(vmid),
+                    "error": str(err),
+                },
             ) from err
         except (ProxmoxAuthError, ProxmoxConnectionError) as err:
             raise HomeAssistantError(
-                f"Befehl {command} fuer {vm_type} {vmid} auf {node} "
-                f"fehlgeschlagen: {err}"
+                translation_domain=DOMAIN,
+                translation_key="command_failed",
+                translation_placeholders={
+                    "command": command,
+                    "vm_type": vm_type,
+                    "vmid": str(vmid),
+                    "node": node,
+                    "error": str(err),
+                },
             ) from err
         await self.async_request_refresh()

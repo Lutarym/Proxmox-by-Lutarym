@@ -1,0 +1,283 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Se connecter à Proxmox VE",
+        "description": "Saisissez les données de connexion de votre serveur Proxmox VE.",
+        "data": {
+          "host": "Hôte ou adresse IP",
+          "port": "Port",
+          "user": "Nom d'utilisateur",
+          "realm": "Realm",
+          "auth_method": "Authentification",
+          "token_id": "ID du jeton",
+          "token_secret": "Secret du jeton",
+          "password": "Mot de passe",
+          "verify_ssl": "Vérifier le certificat SSL",
+          "timeout": "Délai d'attente"
+        },
+        "data_description": {
+          "user": "Nom d'utilisateur sans realm, par exemple root",
+          "realm": "pam pour les utilisateurs locaux, pve pour les utilisateurs Proxmox VE",
+          "verify_ssl": "À désactiver pour un certificat auto-signé",
+          "timeout": "Nombre de secondes d'attente d'une réponse de Proxmox avant qu'une interrogation soit considérée comme échouée. À augmenter pour les hôtes distants ou très chargés."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Se réauthentifier auprès de Proxmox VE",
+        "description": "Les identifiants ont été refusés. Saisissez-les à nouveau.",
+        "data": {
+          "host": "Hôte ou adresse IP",
+          "port": "Port",
+          "user": "Nom d'utilisateur",
+          "realm": "Realm",
+          "auth_method": "Authentification",
+          "token_id": "ID du jeton",
+          "token_secret": "Secret du jeton",
+          "password": "Mot de passe",
+          "verify_ssl": "Vérifier le certificat SSL",
+          "timeout": "Délai d'attente"
+        }
+      },
+      "resources": {
+        "title": "Sélectionner les ressources",
+        "data": {
+          "nodes": "Nœuds",
+          "qemu": "Machines virtuelles",
+          "lxc": "Conteneurs LXC",
+          "storage": "Stockages",
+          "auto_add": "Ajouter automatiquement les nouvelles ressources",
+          "include_templates": "Inclure les modèles"
+        },
+        "data_description": {
+          "auto_add": "Si cette option est active, les VM, conteneurs, nœuds et stockages créés plus tard dans Proxmox sont ajoutés automatiquement. Les éléments désélectionnés ci-dessus restent exclus.",
+          "include_templates": "Les modèles de VM et de conteneurs ne s'exécutent jamais et ne signalent aucune utilisation ; leurs capteurs restent donc vides. Désactivé par défaut."
+        },
+        "description": "{nodes} nœuds, {qemu} VM, {lxc} conteneurs et {storage} stockages trouvés. Seules les ressources sélectionnées sont interrogées."
+      },
+      "behaviour": {
+        "title": "Interrogation et nettoyage",
+        "data": {
+          "scan_interval": "Intervalle d'interrogation",
+          "grace_period": "Conserver les ressources disparues pendant",
+          "enable_controls": "Créer des boutons de commande",
+          "node_details": "Récupérer les détails des nœuds",
+          "task_window": "Fenêtre des tâches échouées"
+        },
+        "data_description": {
+          "scan_interval": "Secondes entre deux interrogations. Proxmox n'envoie pas de données de lui-même, cette valeur détermine donc l'actualité des données. En dessous de 10 secondes, cela génère surtout de la charge.",
+          "grace_period": "Nombre de jours pendant lesquels une VM, un conteneur, un nœud ou un stockage peut être absent de Proxmox avant la suppression de son appareil et de ses entités. L'historique survit ainsi aux migrations, restaurations et maintenances. 0 supprime immédiatement.",
+          "enable_controls": "Boutons de démarrage, d'arrêt et de redémarrage pour les VM et conteneurs. Ils nécessitent le droit VM.PowerMgmt. À désactiver avec un jeton en lecture seule.",
+          "node_details": "Ajoute la charge, l'attente E/S, le swap, le système de fichiers racine et la version du noyau. Coûte un appel API supplémentaire par nœud et par cycle. À désactiver sur les grands clusters.",
+          "task_window": "Nombre d'heures prises en compte par le capteur de tâches échouées."
+        },
+        "description": "Fréquence d'interrogation de Proxmox et traitement des ressources disparues."
+      }
+    },
+    "error": {
+      "cannot_connect": "Serveur Proxmox injoignable. Vérifiez l'hôte, le port et le réglage SSL.",
+      "invalid_auth": "Identifiants refusés. Vérifiez le nom d'utilisateur, le realm et le jeton ou le mot de passe.",
+      "missing_token": "L'ID et le secret du jeton sont tous deux requis.",
+      "missing_password": "Un mot de passe est requis.",
+      "missing_permission": "Il manque un droit à l'utilisateur Proxmox. Le rôle PVEAuditor sur le chemin / suffit pour la lecture."
+    },
+    "abort": {
+      "already_configured": "Ce serveur Proxmox est déjà configuré.",
+      "cannot_connect": "Serveur Proxmox injoignable.",
+      "invalid_auth": "Identifiants refusés.",
+      "reauth_successful": "Réauthentification réussie.",
+      "missing_permission": "Il manque un droit à l'utilisateur Proxmox. Le rôle PVEAuditor sur le chemin / suffit pour la lecture."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options Proxmox",
+        "menu_options": {
+          "resources": "Ressources",
+          "behaviour": "Interrogation et nettoyage"
+        }
+      },
+      "resources": {
+        "title": "Sélectionner les ressources",
+        "data": {
+          "nodes": "Nœuds",
+          "qemu": "Machines virtuelles",
+          "lxc": "Conteneurs LXC",
+          "storage": "Stockages",
+          "auto_add": "Ajouter automatiquement les nouvelles ressources",
+          "include_templates": "Inclure les modèles"
+        },
+        "data_description": {
+          "auto_add": "Si cette option est active, les VM, conteneurs, nœuds et stockages créés plus tard dans Proxmox sont ajoutés automatiquement. Les éléments désélectionnés ci-dessus restent exclus.",
+          "include_templates": "Les modèles de VM et de conteneurs ne s'exécutent jamais et ne signalent aucune utilisation ; leurs capteurs restent donc vides. Désactivé par défaut."
+        },
+        "description": "{nodes} nœuds, {qemu} VM, {lxc} conteneurs et {storage} stockages trouvés. Seules les ressources sélectionnées sont interrogées."
+      },
+      "behaviour": {
+        "title": "Interrogation et nettoyage",
+        "data": {
+          "scan_interval": "Intervalle d'interrogation",
+          "grace_period": "Conserver les ressources disparues pendant",
+          "enable_controls": "Créer des boutons de commande",
+          "node_details": "Récupérer les détails des nœuds",
+          "task_window": "Fenêtre des tâches échouées"
+        },
+        "data_description": {
+          "scan_interval": "Secondes entre deux interrogations. Proxmox n'envoie pas de données de lui-même, cette valeur détermine donc l'actualité des données. En dessous de 10 secondes, cela génère surtout de la charge.",
+          "grace_period": "Nombre de jours pendant lesquels une VM, un conteneur, un nœud ou un stockage peut être absent de Proxmox avant la suppression de son appareil et de ses entités. L'historique survit ainsi aux migrations, restaurations et maintenances. 0 supprime immédiatement.",
+          "enable_controls": "Boutons de démarrage, d'arrêt et de redémarrage pour les VM et conteneurs. Ils nécessitent le droit VM.PowerMgmt. À désactiver avec un jeton en lecture seule.",
+          "node_details": "Ajoute la charge, l'attente E/S, le swap, le système de fichiers racine et la version du noyau. Coûte un appel API supplémentaire par nœud et par cycle. À désactiver sur les grands clusters.",
+          "task_window": "Nombre d'heures prises en compte par le capteur de tâches échouées."
+        },
+        "description": "Fréquence d'interrogation de Proxmox et traitement des ressources disparues."
+      }
+    },
+    "abort": {
+      "cannot_connect": "Serveur Proxmox injoignable.",
+      "missing_permission": "Il manque un droit à l'utilisateur Proxmox. Le rôle PVEAuditor sur le chemin / suffit pour la lecture."
+    }
+  },
+  "selector": {
+    "auth_method": {
+      "options": {
+        "token": "Jeton API",
+        "password": "Mot de passe"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cpu": {
+        "name": "CPU"
+      },
+      "cpu_cores": {
+        "name": "Cœurs CPU"
+      },
+      "memory_percent": {
+        "name": "Mémoire"
+      },
+      "memory_used": {
+        "name": "Mémoire utilisée"
+      },
+      "memory_total": {
+        "name": "Mémoire totale"
+      },
+      "disk_percent": {
+        "name": "Disque"
+      },
+      "disk_used": {
+        "name": "Disque utilisé"
+      },
+      "disk_free": {
+        "name": "Disque libre"
+      },
+      "disk_total": {
+        "name": "Disque total"
+      },
+      "disk_read": {
+        "name": "Disque lu"
+      },
+      "disk_write": {
+        "name": "Disque écrit"
+      },
+      "network_in": {
+        "name": "Réseau reçu"
+      },
+      "network_out": {
+        "name": "Réseau envoyé"
+      },
+      "last_boot": {
+        "name": "Dernier démarrage"
+      },
+      "load_1": {
+        "name": "Charge 1 min"
+      },
+      "load_5": {
+        "name": "Charge 5 min"
+      },
+      "load_15": {
+        "name": "Charge 15 min"
+      },
+      "io_wait": {
+        "name": "Attente E/S"
+      },
+      "swap_percent": {
+        "name": "Swap"
+      },
+      "rootfs_percent": {
+        "name": "Système de fichiers racine"
+      },
+      "kernel_version": {
+        "name": "Version du noyau"
+      },
+      "pve_version": {
+        "name": "Version de Proxmox"
+      },
+      "failed_tasks": {
+        "name": "Tâches échouées 24 h"
+      },
+      "status_text": {
+        "name": "État",
+        "state": {
+          "running": "En marche",
+          "stopped": "Arrêté",
+          "paused": "En pause",
+          "suspended": "Suspendu",
+          "unknown": "Inconnu"
+        }
+      }
+    },
+    "binary_sensor": {
+      "node_online": {
+        "name": "En ligne"
+      },
+      "guest_running": {
+        "name": "En marche"
+      },
+      "storage_problem": {
+        "name": "Problème"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Démarrer"
+      },
+      "shutdown": {
+        "name": "Éteindre"
+      },
+      "stop": {
+        "name": "Arrêt forcé"
+      },
+      "reboot": {
+        "name": "Redémarrer"
+      },
+      "reset": {
+        "name": "Réinitialiser"
+      },
+      "suspend": {
+        "name": "Suspendre"
+      },
+      "resume": {
+        "name": "Reprendre"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Authentification refusée : {error}"
+    },
+    "missing_permission": {
+      "message": "Il manque un droit à l'utilisateur Proxmox : {error}"
+    },
+    "cannot_connect": {
+      "message": "Proxmox injoignable : {error}"
+    },
+    "command_denied": {
+      "message": "Commande {command} pour {vm_type} {vmid} refusée : il manque le droit VM.PowerMgmt à l'utilisateur Proxmox ({error})"
+    },
+    "command_failed": {
+      "message": "La commande {command} pour {vm_type} {vmid} sur {node} a échoué : {error}"
+    }
+  }
+}

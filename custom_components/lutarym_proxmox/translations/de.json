@@ -262,5 +262,22 @@
         "name": "Fortsetzen"
       }
     }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Anmeldung abgelehnt: {error}"
+    },
+    "missing_permission": {
+      "message": "Dem Proxmox-Benutzer fehlt ein Recht: {error}"
+    },
+    "cannot_connect": {
+      "message": "Proxmox nicht erreichbar: {error}"
+    },
+    "command_denied": {
+      "message": "Befehl {command} fuer {vm_type} {vmid} abgelehnt: Dem Proxmox-Benutzer fehlt das Recht VM.PowerMgmt ({error})"
+    },
+    "command_failed": {
+      "message": "Befehl {command} fuer {vm_type} {vmid} auf {node} fehlgeschlagen: {error}"
+    }
   }
 }

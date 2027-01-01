@@ -34,6 +34,33 @@ MODEL_NAMES = {
     TYPE_STORAGE: "Storage",
 }
 
+# Modellbezeichnungen in weiteren Sprachen, sonst gilt MODEL_NAMES. Die
+# Uebersetzungsdateien kennen kein Feld fuer das Geraetemodell.
+MODEL_NAMES_TRANSLATED = {
+    "en": {TYPE_QEMU: "Virtual machine", TYPE_LXC: "LXC container"},
+    "fr": {
+        TYPE_NODE: "Nœud",
+        TYPE_QEMU: "Machine virtuelle",
+        TYPE_LXC: "Conteneur LXC",
+        TYPE_STORAGE: "Stockage",
+    },
+    "ja": {
+        TYPE_NODE: "ノード",
+        TYPE_QEMU: "仮想マシン",
+        TYPE_LXC: "LXCコンテナ",
+        TYPE_STORAGE: "ストレージ",
+    },
+}
+
+
+def _model_name(language: str | None, resource_type: str) -> str:
+    """Modellbezeichnung in der Systemsprache von Home Assistant."""
+    short = (language or "de").split("-")[0].lower()
+    names = {} if short == "de" else MODEL_NAMES_TRANSLATED.get(
+        short, MODEL_NAMES_TRANSLATED["en"]
+    )
+    return names.get(resource_type) or MODEL_NAMES.get(resource_type, "Proxmox")
+
 
 @callback
 def async_setup_dynamic_entities(
@@ -153,7 +180,9 @@ class ProxmoxEntity(CoordinatorEntity[ProxmoxCoordinator]):
             identifiers={(DOMAIN, f"{entry_id}_{self._resource_type}_{self._resource_key}")},
             name=name,
             manufacturer=MANUFACTURER,
-            model=MODEL_NAMES.get(self._resource_type, "Proxmox"),
+            model=_model_name(
+                self.coordinator.hass.config.language, self._resource_type
+            ),
             configuration_url=(
                 f"https://{self.coordinator.entry.data['host']}:"
                 f"{self.coordinator.entry.data.get('port', 8006)}/"
